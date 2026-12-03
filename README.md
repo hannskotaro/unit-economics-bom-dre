@@ -22,12 +22,12 @@ Quatro tabelas sustentam o cálculo sem duplicidade de regras:
 
 Para cada serviço:
 
-- **Insumos (CPV direto):** $\sum (\text{preço\_embalagem} / \text{tamanho\_embalagem}) \times \text{quantidade\_utilizada}$
-- **Imposto (DAS):** $\text{preço\_venda} \times 6\%$
-- **Mão de obra fixa rateada:** $(\text{salário\_fixo} \times 1{,}33 / (191 \times 0{,}75)) \times \text{tempo\_estimado\_horas}$
-- **Comissão + reflexos:** $10\% \times (\text{preço\_venda} - \text{DAS} - \text{insumos}) \times 1{,}17 \times 1{,}33$
-- **Margem líquida:** $\text{preço\_venda} - \text{DAS} - \text{insumos} - \text{mão\_de\_obra}$
-- **Margem por hora:** $\text{margem\_líquida} / \text{tempo\_estimado\_horas}$
+- **Insumos (CPV direto):** `SUM((preco_embalagem / tamanho_embalagem) * quantidade_utilizada)`
+- **Imposto (DAS):** `preco_venda * das_pct` (6%)
+- **Mão de obra fixa rateada:** `(salario_fixo * encargos_fator / (horas_contratadas_mes * ocupacao_esperada)) * tempo_estimado_horas`
+- **Comissão + reflexos:** `comissao_pct * (preco_venda - DAS - insumos) * dsr_fator * encargos_fator`
+- **Margem líquida:** `preco_venda - DAS - insumos - (mo_fixa + mo_comissao)`
+- **Margem por hora:** `margem_liquida / tempo_estimado_horas`
 
 Como a mão de obra fixa entra rateada pela ocupação esperada (75%), a métrica final representa margem de capacidade produtiva, e não margem de contribuição pura.
 
